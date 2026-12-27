@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broomstick League: a free pixel-art broom sport</title>
+<meta name="description" content="A free, fan-made 2D pixel-art aerial sports game. Play in your browser or install the Android app.">
+<meta name="theme-color" content="#0e0b20">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Title"; src: url("assets/pixel-title.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Body"; src: url("assets/pixel-body.woff2") format("woff2"); font-display: swap; }
+:root { --night: #0e0b20; --dusk: #231947; --gold: #f6d57a; --parchment: #ead8a4; --ink: #3a2410; --mist: #c9bbe6; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Body", monospace; font-size: 1.25rem; line-height: 1.45; color: var(--parchment);
+  background: radial-gradient(ellipse at 50% 0, var(--dusk), var(--night) 60%) no-repeat, var(--night); }
+main { max-width: 62rem; margin: 0 auto; padding: 0 1.2rem 3rem; }
+h1, h2 { font-family: "Title", serif; font-weight: 400; color: var(--gold); text-align: center; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(3rem, 11vw, 6rem); text-shadow: 0 6px 0 #05030d; }
+.logo { display: block; width: clamp(7rem, 24vw, 11rem); height: auto; margin: 0 auto; padding-top: 2rem; box-sizing: content-box; image-rendering: pixelated; }
+h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 3.2rem 0 1.2rem; }
+.lead { text-align: center; color: var(--mist); max-width: 34rem; margin: 0.8rem auto 0; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin: 1.8rem 0 0.6rem; }
+.btn { display: inline-block; min-width: 15rem; padding: 0.7rem 1.4rem 0.8rem; text-align: center; text-decoration: none;
+  text-transform: uppercase; font-size: 1.35rem; color: var(--ink); background: var(--gold);
+  border: 4px solid #2a1608; box-shadow: inset 0 3px 0 #fff0b8, inset 0 -5px 0 #b98a2c, 0 6px 0 #05030d; }
+.btn.alt { background: #4a9a6b; color: #f4ffe9; box-shadow: inset 0 3px 0 #7fcf9b, inset 0 -5px 0 #2c6546, 0 6px 0 #05030d; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.small { font-size: 1rem; color: var(--mist); text-align: center; }
+img.shot { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 6px solid #6b4520; box-shadow: 0 0 0 3px #1a0d05, 0 14px 30px #05030d; }
+.hero { margin-top: 2.4rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
+figure { margin: 0; }
+figcaption { margin-top: 0.7rem; font-size: 1.05rem; color: var(--mist); text-align: center; }
+.card { background: var(--parchment); color: var(--ink); border: 6px solid #6b4520; box-shadow: 0 0 0 3px #1a0d05; padding: 1rem 1.2rem; }
+.card h3 { margin: 0 0 0.4rem; font-weight: 400; font-size: 1.4rem; color: #7a2e1c; }
+.card ol, .card ul { margin: 0; padding-left: 1.2rem; }
+a { color: var(--gold); }
+.card a { color: #7a2e1c; }
+footer { margin-top: 3.5rem; border-top: 2px solid #3a2c63; padding-top: 1.2rem; font-size: 1rem; color: var(--mist); text-align: center; }
+.reqs { max-width: 42rem; margin: 0 auto; }
+.reqs table { width: 100%; border-collapse: collapse; }
+.reqs th, .reqs td { text-align: left; vertical-align: top; padding: 0.45rem 0; border-bottom: 2px solid #c9ab6b; }
+.reqs th { width: 38%; padding-right: 0.8rem; font-weight: 400; color: #7a2e1c; }
+.reqs p { margin: 0.8rem 0 0; }
+.faq { display: grid; gap: 1rem; max-width: 42rem; margin: 0 auto; }
+summary { cursor: pointer; font-size: 1.35rem; color: #7a2e1c; }
+summary:focus-visible { outline: 3px solid #7a2e1c; outline-offset: 3px; }
+details p { margin: 0.6rem 0 0; }
+h2#faq { font-family: "Body", monospace; text-transform: none; }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="assets/logo.png" width="384" height="384" alt="">
+    <h1>Broomstick League</h1>
+    <p class="lead">A free, fan-made pixel-art broom sport. Pick your house, build a squad and fly for the cup.</p>
+    <div class="actions">
+      <a class="btn" href="play/">Play in browser</a>
+      <a class="btn alt" href="https://github.com/rocketpuncher1000/broomstick-league/releases/latest/download/broomstick-league.apk">Download for Android</a>
+    </div>
+    <p class="small">Free. No account, no ads, no purchases. <a href="https://github.com/rocketpuncher1000/broomstick-league/releases">All releases</a></p>
+  </header>
+
+  <img class="shot hero" src="assets/match.png" width="1280" height="720" alt="A match in progress: flyers on broomsticks over a green pitch with goal hoops">
+
+  <h2>On the pitch</h2>
+  <div class="grid">
+    <figure><img class="shot" src="assets/lobby.png" width="1280" height="720" loading="lazy" alt="The clubhouse with match choices"><figcaption>House matches, interschool cups and a World Cup to qualify for.</figcaption></figure>
+    <figure><img class="shot" src="assets/codex.png" width="1280" height="720" loading="lazy" alt="A catalog of collectible flyer cards"><figcaption>Collect flyers and brooms as moving pixel cards.</figcaption></figure>
+    <figure><img class="shot" src="assets/slots.png" width="1280" height="720" loading="lazy" alt="The magic slot machine and daily check-in"><figcaption>Check in daily and spin the enchanted slot machine.</figcaption></figure>
+  </div>
+
+  <h2>Good to know</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Installing on Android</h3>
+      <ol>
+        <li>Check the <a href="#requirements">requirements</a>, then download the APK on your phone.</li>
+        <li>Open it and allow your browser to install apps when Android asks.</li>
+        <li>Updates install over the old version and keep your saves.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Saving your game</h3>
+      <ul>
+        <li>Like an old console, nothing saves on its own. Press <b>Save</b>.</li>
+        <li>Saves stay on your device. Nothing is sent anywhere.</li>
+        <li>Use <b>Save to file</b> to back up, or to move between browser and phone.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Controls</h3>
+      <ul>
+        <li>Phone: left thumb flies, right buttons act. Play in landscape.</li>
+        <li>Keyboard: WASD to fly, Space or click to act, 1 to 4 to switch role.</li>
+        <li>Slow device? Choose <b>Low-end device</b> under Settings, Graphics.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="requirements">Android app requirements</h2>
+  <div class="card reqs">
+    <table>
+      <tr><th scope="row">Android</th><td>8.0 (Oreo) or newer</td></tr>
+      <tr><th scope="row">Android System WebView</th><td>108 or newer. It updates through the Play Store; update it if the game shows a blank screen.</td></tr>
+      <tr><th scope="row">Memory</th><td>2 GB of RAM or more</td></tr>
+      <tr><th scope="row">Storage</th><td>The download is under 2 MB. Keep about 50 MB free.</td></tr>
+      <tr><th scope="row">Screen and controls</th><td>Phone or tablet with a touchscreen, played in landscape</td></tr>
+      <tr><th scope="row">Internet</th><td>Only to download or update the app</td></tr>
+      <tr><th scope="row">Price and account</th><td>Free, no sign-in</td></tr>
+    </table>
+    <p>Slower phone? Choose <b>Low-end device</b> under Settings, Graphics. On iPhone, iPad or a computer, use <a href="play/">the browser version</a> in a current Chrome, Edge, Firefox or Safari.</p>
+  </div>
+
+  <h2 id="faq">FAQs</h2>
+  <div class="faq">
+    <details class="card" open>
+      <summary>Is there a multiplayer?</summary>
+      <p>No multiplayer for now. The game is made for solo gaming and for fun.</p>
+    </details>
+    <details class="card" open>
+      <summary>Can I play the Android app offline?</summary>
+      <p>Yes. The whole game is inside the app and your saves stay on your phone, so no internet is needed to play. You only need a connection to download the app or an update.</p>
+      <p>The browser version does need a connection to load the page.</p>
+    </details>
+  </div>
+
+  <footer>
+    <p>Made for fun by <b>Rocket Puncher</b> as a personal side project.</p>
+    <p>Unofficial fan-made game inspired by Harry Potter. It is free and non-commercial, and is not affiliated with, endorsed or sponsored by Warner Bros. Entertainment Inc. or J.K. Rowling, who own the names and the world it pays tribute to.</p>
+    <p><a href="THIRD_PARTY_NOTICES.txt">Third-party notices</a></p>
+  </footer>
+</main>
+</body>
+</html>
