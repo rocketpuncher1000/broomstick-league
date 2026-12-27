@@ -29,11 +29,58 @@ h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 3.2rem 0 1.2rem; }
 .btn:hover { transform: translateY(-2px); }
 .btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .small { font-size: 1rem; color: var(--mist); text-align: center; }
-img.shot { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 6px solid #6b4520; box-shadow: 0 0 0 3px #1a0d05, 0 14px 30px #05030d; }
-.hero { margin-top: 2.4rem; }
+/* match reel: a wooden scoreboard frame around live footage */
+.reel { position: relative; margin: 3rem 0 0; padding: 0.7rem; background: repeating-linear-gradient(90deg, #7a4f26 0 22px, #6b4520 22px 44px);
+  border: 4px solid #1a0d05; box-shadow: inset 0 0 0 3px #c9a24a, 0 0 0 4px #05030d, 0 24px 45px #05030d; }
+.ribbon { position: absolute; left: 50%; top: 0; transform: translate(-50%, -60%); z-index: 1; white-space: nowrap; padding: 0.2rem 1.4rem 0.35rem;
+  font-size: 1.15rem; text-transform: uppercase; color: #fff6d8; background: #8f1f2c; border: 3px solid #1a0d05; box-shadow: inset 0 0 0 2px var(--gold); }
+.ribbon::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.6rem; background: #ff6b5a; box-shadow: 0 0 8px #ff6b5a; animation: blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.screen { position: relative; aspect-ratio: 16 / 9; background: #2c6b3a; border: 3px solid #1a0d05; overflow: hidden; }
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.reel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.7rem; }
+.reel-bar span { color: #fff0c2; font-size: 1.05rem; }
+.chip { font: inherit; font-size: 1rem; text-transform: uppercase; cursor: pointer; min-height: 2.6rem; padding: 0.3rem 0.9rem; color: var(--ink);
+  background: var(--parchment); border: 3px solid #1a0d05; box-shadow: inset 0 -3px 0 #b99b55; }
+.chip:hover { background: var(--gold); }
+.chip[hidden] { display: none; }
+.chip:focus-visible, .preview:focus-visible, .viewer button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
+/* previews: framed pictures hanging under house pennants */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.2rem 1.4rem; }
 figure { margin: 0; }
-figcaption { margin-top: 0.7rem; font-size: 1.05rem; color: var(--mist); text-align: center; }
+.piece { --house: #8f1f2c; position: relative; display: flex; flex-direction: column; }
+.piece:nth-child(4n + 2) { --house: #1f3a73; }
+.piece:nth-child(4n + 3) { --house: #1d6340; }
+.piece:nth-child(4n + 4) { --house: #8a6414; }
+.pennant { align-self: center; z-index: 1; margin-bottom: -0.55rem; padding: 0.15rem 1.1rem 0.3rem; font-size: 1.1rem; color: #fff6d8;
+  background: var(--house); border: 3px solid #1a0d05; box-shadow: inset 0 0 0 2px var(--gold); }
+.preview { position: relative; display: block; padding: 0.45rem; background: #6b4520; border: 3px solid #1a0d05; cursor: zoom-in;
+  box-shadow: inset 0 0 0 2px #c9a24a, 0 12px 26px #05030d; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.preview img { display: block; width: 100%; height: auto; border: 2px solid #1a0d05; }
+.preview::after { content: "View"; position: absolute; right: 0.9rem; bottom: 0.9rem; padding: 0.1rem 0.7rem 0.2rem; font-size: 0.95rem;
+  text-transform: uppercase; color: var(--ink); background: var(--gold); border: 2px solid #1a0d05; }
+.preview:hover, .preview:focus-visible { transform: translateY(-6px); box-shadow: inset 0 0 0 2px var(--gold), 0 0 22px #f6d57a88, 0 18px 30px #05030d; }
+figcaption { margin-top: 0.8rem; font-size: 1.05rem; color: var(--mist); text-align: center; }
+
+/* full-screen viewer */
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--parchment); background: #080614; }
+/* browsers will not make a dialog full screen, so this frame inside it is what goes full screen */
+.viewer-frame { width: 100%; height: 100%; padding: 0.6rem; background: #080614; }
+.viewer[open] .viewer-frame { display: grid; grid-template: "bar bar bar" auto "prev stage next" minmax(0, 1fr) "cap cap cap" auto / auto minmax(0, 1fr) auto; gap: 0.5rem; }
+.viewer-bar { grid-area: bar; display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; }
+.viewer-bar span { margin-right: auto; font-size: 1.1rem; color: var(--mist); }
+.viewer [data-v="prev"] { grid-area: prev; }
+.viewer [data-v="next"] { grid-area: next; }
+.viewer .step { align-self: center; min-width: 2.8rem; min-height: 4rem; font-size: 2rem; }
+.viewer-stage { grid-area: stage; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; touch-action: pan-y; }
+.viewer-stage > * { width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.viewer-caption { grid-area: cap; margin: 0; text-align: center; color: var(--mist); font-size: 1.1rem; }
+@media (max-width: 40rem) {
+  .viewer[open] .viewer-frame { grid-template: "bar bar" auto "stage stage" minmax(0, 1fr) "cap cap" auto "prev next" auto / 1fr 1fr; }
+  .viewer .step { min-height: 2.8rem; }
+}
 .card { background: var(--parchment); color: var(--ink); border: 6px solid #6b4520; box-shadow: 0 0 0 3px #1a0d05; padding: 1rem 1.2rem; }
 .card h3 { margin: 0 0 0.4rem; font-weight: 400; font-size: 1.4rem; color: #7a2e1c; }
 .card ol, .card ul { margin: 0; padding-left: 1.2rem; }
@@ -50,7 +97,7 @@ summary { cursor: pointer; font-size: 1.35rem; color: #7a2e1c; }
 summary:focus-visible { outline: 3px solid #7a2e1c; outline-offset: 3px; }
 details p { margin: 0.6rem 0 0; }
 h2#faq { font-family: "Body", monospace; text-transform: none; }
-@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn:hover, .preview:hover { transform: none; } .preview { transition: none; } .ribbon::before { animation: none; } }
 </style>
 </head>
 <body>
@@ -66,13 +113,56 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
     <p class="small">Free. No account, no ads, no purchases. <a href="https://github.com/rocketpuncher1000/broomstick-league/releases">All releases</a></p>
   </header>
 
-  <img class="shot hero" src="assets/match.png" width="1280" height="720" alt="A match in progress: flyers on broomsticks over a green pitch with goal hoops">
+  <section class="reel" aria-label="Match footage">
+    <div class="ribbon">From the pitch</div>
+    <div class="screen">
+      <video id="reel" muted loop playsinline preload="auto" poster="assets/gameplay.jpg" width="1280" height="720"
+        data-caption="A house match, recorded in the game" aria-label="A looping clip of a match: flyers chase the ball and shoot at the hoops">
+        <source src="assets/gameplay.webm" type="video/webm">
+      </video>
+    </div>
+    <div class="reel-bar">
+      <span>Real footage from the game</span>
+      <div>
+        <button type="button" class="chip" id="reel-toggle">Play</button>
+        <button type="button" class="chip" id="reel-open">Full screen</button>
+      </div>
+    </div>
+  </section>
 
-  <h2>On the pitch</h2>
-  <div class="grid">
-    <figure><img class="shot" src="assets/lobby.png" width="1280" height="720" loading="lazy" alt="The clubhouse with match choices"><figcaption>House matches, interschool cups and a World Cup to qualify for.</figcaption></figure>
-    <figure><img class="shot" src="assets/codex.png" width="1280" height="720" loading="lazy" alt="A catalog of collectible flyer cards"><figcaption>Collect flyers and brooms as moving pixel cards.</figcaption></figure>
-    <figure><img class="shot" src="assets/slots.png" width="1280" height="720" loading="lazy" alt="The magic slot machine and daily check-in"><figcaption>Check in daily and spin the enchanted slot machine.</figcaption></figure>
+  <h2>A look inside</h2>
+  <p class="small">Select a picture to see it full screen.</p>
+  <div class="gallery">
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Pick a house</span>
+      <a class="preview" href="assets/house.png" data-caption="Pick a house: Four houses, four sets of colours. Your choice stays with you."><img src="assets/house.png" width="1280" height="720" loading="lazy" alt="Four tall house banners on a night background"></a>
+      <figcaption>Four houses, four sets of colours. Your choice stays with you.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Make your flyer</span>
+      <a class="preview" href="assets/studio.png" data-caption="Make your flyer: A random look to start with. Turn them, restyle them or roll again."><img src="assets/studio.png" width="1280" height="720" loading="lazy" alt="The character studio with a flyer hovering under house banners"></a>
+      <figcaption>A random look to start with. Turn them, restyle them or roll again.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Fly the match</span>
+      <a class="preview" href="assets/match.png" data-caption="Fly the match: Seven a side, with goals to score and a golden ball to catch."><img src="assets/match.png" width="1280" height="720" loading="lazy" alt="A match in progress with the scoreboard, minimap and skill bar"></a>
+      <figcaption>Seven a side, with goals to score and a golden ball to catch.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Work up to the cup</span>
+      <a class="preview" href="assets/lobby.png" data-caption="Work up to the cup: House matches, interschool cups and a World Cup to qualify for."><img src="assets/lobby.png" width="1280" height="720" loading="lazy" alt="The clubhouse with match choices"></a>
+      <figcaption>House matches, interschool cups and a World Cup to qualify for.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Collect flyer cards</span>
+      <a class="preview" href="assets/codex.png" data-caption="Collect flyer cards: Flyers and brooms as moving pixel cards."><img src="assets/codex.png" width="1280" height="720" loading="lazy" alt="A catalog of collectible flyer cards"></a>
+      <figcaption>Flyers and brooms as moving pixel cards.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Spin the slots</span>
+      <a class="preview" href="assets/slots.png" data-caption="Spin the slots: Check in daily and spin the enchanted slot machine."><img src="assets/slots.png" width="1280" height="720" loading="lazy" alt="The magic slot machine"></a>
+      <figcaption>Check in daily and spin the enchanted slot machine.</figcaption>
+    </figure>
   </div>
 
   <h2>Good to know</h2>
@@ -82,7 +172,7 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
       <ol>
         <li>Check the <a href="#requirements">requirements</a>, then download the APK on your phone.</li>
         <li>Open it and allow your browser to install apps when Android asks.</li>
-        <li>Updates install over the old version and keep your saves.</li>
+        <li>To update, open Settings and tap <b>Check for updates</b>. It installs over the old version and keeps your saves.</li>
       </ol>
     </div>
     <div class="card">
@@ -97,6 +187,7 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
       <h3>Controls</h3>
       <ul>
         <li>Phone: left thumb flies, right buttons act. Play in landscape.</li>
+        <li>Move or resize the touch controls under Settings, <b>Edit HUD layout</b>.</li>
         <li>Keyboard: WASD to fly, Space or click to act, 1 to 4 to switch role.</li>
         <li>Slow device? Choose <b>Low-end device</b> under Settings, Graphics.</li>
       </ul>
@@ -136,5 +227,112 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
     <p><a href="THIRD_PARTY_NOTICES.txt">Third-party notices</a></p>
   </footer>
 </main>
+
+<dialog class="viewer" id="viewer" aria-label="Preview">
+<div class="viewer-frame" id="viewer-frame">
+  <div class="viewer-bar">
+    <span id="viewer-count"></span>
+    <button type="button" class="chip" data-v="full">Full screen</button>
+    <button type="button" class="chip" data-v="close">Close</button>
+  </div>
+  <button type="button" class="chip step" data-v="prev" aria-label="Previous">&lsaquo;</button>
+  <div class="viewer-stage" id="viewer-stage"></div>
+  <button type="button" class="chip step" data-v="next" aria-label="Next">&rsaquo;</button>
+  <p class="viewer-caption" id="viewer-caption" aria-live="polite"></p>
+</div>
+</dialog>
+
+<script>
+(() => {
+  const reel = document.getElementById("reel");
+  const toggle = document.getElementById("reel-toggle");
+  const viewer = document.getElementById("viewer");
+  const stage = document.getElementById("viewer-stage");
+  const frame = document.getElementById("viewer-frame");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let wanted = !still, visible = true, index = 0;
+
+  // the clip runs only while it is on screen, the viewer is closed and nobody paused it
+  const sync = () => {
+    if (wanted && visible && !viewer.open) reel.play().catch(() => {});
+    else reel.pause();
+  };
+  reel.addEventListener("play", () => (toggle.textContent = "Pause"));
+  reel.addEventListener("pause", () => (toggle.textContent = "Play"));
+  toggle.addEventListener("click", () => { wanted = reel.paused; sync(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.2 }).observe(reel);
+  }
+  sync();
+
+  const items = [reel, ...document.querySelectorAll(".preview")];
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const source = items[index];
+    let media;
+    if (source === reel) {
+      media = reel.cloneNode(true);
+      media.removeAttribute("id");
+      media.removeAttribute("width");
+      media.removeAttribute("height");
+      media.controls = true;
+      media.muted = true;
+      if (!still) media.autoplay = true;
+    } else {
+      media = document.createElement("img");
+      media.src = source.href;
+      media.alt = source.querySelector("img").alt;
+    }
+    stage.replaceChildren(media);
+    document.getElementById("viewer-caption").textContent = source.dataset.caption;
+    document.getElementById("viewer-count").textContent = index + 1 + " / " + items.length;
+  };
+  const open = (i) => {
+    if (!viewer.showModal) return false;
+    show(i);
+    viewer.showModal();
+    document.documentElement.style.overflow = "hidden";
+    sync();
+    return true;
+  };
+
+  reel.addEventListener("click", () => open(0));
+  document.getElementById("reel-open").addEventListener("click", () => open(0));
+  items.slice(1).forEach((link, i) => link.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (open(i + 1)) e.preventDefault();
+  }));
+
+  const full = viewer.querySelector('[data-v="full"]');
+  full.hidden = !document.fullscreenEnabled;
+  document.addEventListener("fullscreenchange", () => (full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"));
+  viewer.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-v]")?.dataset.v;
+    if (action === "prev") show(index - 1);
+    else if (action === "next") show(index + 1);
+    else if (action === "close" || e.target === frame || e.target === stage) viewer.close();
+    else if (action === "full") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else frame.requestFullscreen().then(() => screen.orientation?.lock?.("landscape")).catch(() => {});
+    }
+  });
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(index - 1);
+    else if (e.key === "ArrowRight") show(index + 1);
+  });
+  let downX = null;
+  stage.addEventListener("pointerdown", (e) => (downX = e.clientX));
+  stage.addEventListener("pointerup", (e) => {
+    if (downX !== null && Math.abs(e.clientX - downX) > 50) show(index + (e.clientX < downX ? 1 : -1));
+    downX = null;
+  });
+  viewer.addEventListener("close", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    stage.replaceChildren();
+    document.documentElement.style.overflow = "";
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
