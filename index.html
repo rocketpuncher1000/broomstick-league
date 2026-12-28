@@ -53,6 +53,7 @@ h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 3.2rem 0 1.2rem; }
 .ribbon::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.6rem; background: #ff6b5a; box-shadow: 0 0 8px #ff6b5a; animation: blink 1.4s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.25; } }
 .screen { position: relative; aspect-ratio: 16 / 9; background: #2c6b3a; border: 3px solid #1a0d05; overflow: hidden; }
+.clip { margin-top: 3rem; }
 .screen video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
 .reel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.7rem; }
 .reel-bar span { color: #fff0c2; font-size: 1.05rem; }
@@ -63,6 +64,8 @@ h2 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 3.2rem 0 1.2rem; }
 .chip:focus-visible, .preview:focus-visible, .viewer button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
+  /* four update cards: two by two, never three and a straggler */
+  .grid.news { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 /* previews: framed pictures hanging under house pennants */
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.2rem 1.4rem; }
 figure { margin: 0; }
@@ -133,7 +136,7 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
     <div class="ribbon">From the pitch</div>
     <div class="screen">
       <video id="reel" muted loop playsinline preload="auto" poster="assets/gameplay.jpg" width="1280" height="720"
-        data-caption="A house match, recorded in the game" aria-label="A looping clip of a match: flyers chase the ball and shoot at the hoops">
+        data-caption="A house match, recorded in the game" aria-label="A looping clip of a match: flyers fight for the ball, a foul gives a penalty shot at the hoops and the goal goes in">
         <source src="assets/gameplay.webm" type="video/webm">
       </video>
     </div>
@@ -146,34 +149,62 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
     </div>
   </section>
 
-  <h2 id="whats-new">What's new in 0.3.0</h2>
-  <p class="small">Live now in <a href="play/">the browser version</a>. The Android download is still 0.2.0.</p>
-  <div class="grid">
+  <h2 id="whats-new">What's new in 0.4.0</h2>
+  <p class="small">In <a href="play/">the browser version</a> and the Android app. Coming from 0.2.0 on Android? You get everything from 0.3.0 too.</p>
+  <div class="grid news">
     <div class="card">
-      <h3>On phones</h3>
+      <h3>The golden chase</h3>
       <ul>
-        <li>The game pauses and asks you to turn to landscape and go full screen. You can also continue anyway.</li>
-        <li>Bigger buttons and a cleaner match picture on small screens.</li>
+        <li>The golden ball is now worth 150, and catching it ends the match. Catch it too far behind and you lose.</li>
+        <li>A green, amber or red glow tells the Seeker whether a catch would win, tie or lose.</li>
+        <li>No countdown: it hides, darts about early and tires late.</li>
+        <li>Try it under Training, Practice Field, <b>Seeker race</b>.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Controls and play</h3>
+      <h3>Tryouts and trunks</h3>
       <ul>
-        <li>Left click is now the main action on a computer. Space can be chosen in settings.</li>
-        <li>Hold to power up shots and bat swats.</li>
-        <li>Keepers can guard and dive. Seekers can focus on the chase.</li>
-        <li>Flyers now bump off each other, and shots can ring off the hoops.</li>
+        <li>Sign flyers at tryouts on the pitch: blow the whistle, watch the drills, make your pick.</li>
+        <li>Brooms come out of new 3D trunks you tap open.</li>
+        <li>1 Galleon = 17 Sickles = 493 Knuts, and any coins pay any price.</li>
+        <li>Prices moved with it: the Bronze tier now costs 10 Galleons' worth, Silver 50. Spare common and rare brooms sell for less.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Look and feel</h3>
+      <h3>Fouls and teamwork</h3>
       <ul>
-        <li>New pitch lighting, lanterns, sprite detail and action effects.</li>
-        <li>A camera that looks ahead to the play.</li>
-        <li>Smoother motion between frames.</li>
+        <li>Fair bumps are fine. Rough play fills a foul meter and gives away a penalty shot.</li>
+        <li>Seekers can call the team: hold back, push for points or cover me.</li>
+        <li>A goal gives your Seeker a second wind.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Menus and Guide</h3>
+      <ul>
+        <li>Bolder tabs that are easy to spot.</li>
+        <li>A new <b>Guide</b>: moving skill demos, the rules and the coins.</li>
+        <li>Settings sit behind the gear, and your profile opens from your card.</li>
+        <li>A rebuilt slot machine.</li>
       </ul>
     </div>
   </div>
+
+  <section class="reel clip" aria-label="Tryout and trunk footage">
+    <div class="ribbon">Sign and unbox</div>
+    <div class="screen">
+      <video id="pulls" muted loop playsinline preload="metadata" poster="assets/pulls.jpg" width="1280" height="720"
+        data-caption="A tryout on the pitch, then a golden broom trunk" aria-label="A looping clip: flyers go through tryout drills until one is signed, then a golden trunk shakes and opens">
+        <source src="assets/pulls.webm" type="video/webm">
+      </video>
+    </div>
+    <div class="reel-bar">
+      <span>A tryout, then a golden trunk</span>
+      <div>
+        <button type="button" class="chip" data-toggle="pulls">Play</button>
+        <button type="button" class="chip" data-open="pulls">Full screen</button>
+      </div>
+    </div>
+  </section>
 
   <h2>A look inside</h2>
   <p class="small">Select a picture to see it full screen.</p>
@@ -208,6 +239,21 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
       <a class="preview" href="assets/slots.png" data-caption="Spin the slots: Check in daily and spin the enchanted slot machine."><img src="assets/slots.png" width="1280" height="720" loading="lazy" alt="The magic slot machine"></a>
       <figcaption>Check in daily and spin the enchanted slot machine.</figcaption>
     </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Hold a tryout</span>
+      <a class="preview" href="assets/tryout.png" data-caption="Hold a tryout: Watch the drills and pick your next flyer."><img src="assets/tryout.png" width="1280" height="720" loading="lazy" alt="Flyers in house colours going through a drill on a sunset pitch"></a>
+      <figcaption>Watch the drills and pick your next flyer.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Open a trunk</span>
+      <a class="preview" href="assets/trunks.png" data-caption="Open a trunk: Bronze, silver and golden trunks full of brooms."><img src="assets/trunks.png" width="1280" height="720" loading="lazy" alt="Three 3D pixel-art trunks in bronze, silver and gold"></a>
+      <figcaption>Bronze, silver and golden trunks full of brooms.</figcaption>
+    </figure>
+    <figure class="piece">
+      <span class="pennant" aria-hidden="true">Learn the moves</span>
+      <a class="preview" href="assets/guide.png" data-caption="Learn the moves: Every skill, shown moving in the Guide."><img src="assets/guide.png" width="1280" height="720" loading="lazy" alt="The Guide's skills page with a looping demonstration"></a>
+      <figcaption>Every skill, shown moving in the Guide.</figcaption>
+    </figure>
   </div>
 
   <h2>Good to know</h2>
@@ -232,7 +278,8 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
       <h3>Controls</h3>
       <ul>
         <li>Phone: left thumb flies, right buttons act. Play in landscape.</li>
-        <li>Move or resize the touch controls under Settings, <b>Edit HUD layout</b>.</li>
+        <li>As Seeker, call your team with <b>PING</b>, or <b>V</b> on a keyboard.</li>
+        <li>Move or resize the touch controls under Settings (the gear), <b>Edit HUD layout</b>.</li>
         <li>Keyboard: WASD to fly, left click to act (hold to power up; Space can be chosen in settings), 1 to 4 to switch role.</li>
         <li>Slow device? Choose <b>Low-end device</b> under Settings, Graphics.</li>
       </ul>
@@ -289,34 +336,38 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
 
 <script>
 (() => {
-  const reel = document.getElementById("reel");
-  const toggle = document.getElementById("reel-toggle");
   const viewer = document.getElementById("viewer");
   const stage = document.getElementById("viewer-stage");
   const frame = document.getElementById("viewer-frame");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let wanted = !still, visible = true, index = 0;
+  let index = 0;
 
-  // the clip runs only while it is on screen, the viewer is closed and nobody paused it
-  const sync = () => {
-    if (wanted && visible && !viewer.open) reel.play().catch(() => {});
-    else reel.pause();
-  };
-  reel.addEventListener("play", () => (toggle.textContent = "Pause"));
-  reel.addEventListener("pause", () => (toggle.textContent = "Play"));
-  toggle.addEventListener("click", () => { wanted = reel.paused; sync(); });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.2 }).observe(reel);
+  // a clip runs only while it is on screen, the viewer is closed and nobody paused it
+  const clips = [
+    [document.getElementById("reel"), document.getElementById("reel-toggle"), document.getElementById("reel-open")],
+    [document.getElementById("pulls"), document.querySelector('[data-toggle="pulls"]'), document.querySelector('[data-open="pulls"]')]
+  ].map(([video, toggle, opener]) => ({ video, toggle, opener, wanted: !still, visible: !("IntersectionObserver" in window) }));
+  const sync = () => clips.forEach((c) => {
+    if (c.wanted && c.visible && !viewer.open) c.video.play().catch(() => {});
+    else c.video.pause();
+  });
+  for (const c of clips) {
+    c.video.addEventListener("play", () => (c.toggle.textContent = "Pause"));
+    c.video.addEventListener("pause", () => (c.toggle.textContent = "Play"));
+    c.toggle.addEventListener("click", () => { c.wanted = c.video.paused; c.visible = true; sync(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { c.visible = e.isIntersecting; sync(); }, { threshold: 0.2 }).observe(c.video);
+    }
   }
   sync();
 
-  const items = [reel, ...document.querySelectorAll(".preview")];
+  const items = [...clips.map((c) => c.video), ...document.querySelectorAll(".preview")];
   const show = (i) => {
     index = (i + items.length) % items.length;
     const source = items[index];
     let media;
-    if (source === reel) {
-      media = reel.cloneNode(true);
+    if (source.tagName === "VIDEO") {
+      media = source.cloneNode(true);
       media.removeAttribute("id");
       media.removeAttribute("width");
       media.removeAttribute("height");
@@ -341,11 +392,13 @@ h2#faq { font-family: "Body", monospace; text-transform: none; }
     return true;
   };
 
-  reel.addEventListener("click", () => open(0));
-  document.getElementById("reel-open").addEventListener("click", () => open(0));
-  items.slice(1).forEach((link, i) => link.addEventListener("click", (e) => {
+  clips.forEach((c, i) => {
+    c.video.addEventListener("click", () => open(i));
+    c.opener.addEventListener("click", () => open(i));
+  });
+  items.slice(clips.length).forEach((link, i) => link.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (open(i + 1)) e.preventDefault();
+    if (open(i + clips.length)) e.preventDefault();
   }));
 
   const full = viewer.querySelector('[data-v="full"]');
